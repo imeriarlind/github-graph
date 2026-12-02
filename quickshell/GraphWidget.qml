@@ -76,7 +76,8 @@ Item {
     Behavior on width { NumberAnimation { duration: 150; easing.type: Easing.OutCubic } }
     Behavior on height { NumberAnimation { duration: 150; easing.type: Easing.OutCubic } }
 
-    opacity: levels.length > 0 ? 1 : 0
+    property bool hidden: false        // fade out without unmapping (e.g. under fullscreen apps)
+    opacity: levels.length > 0 && !hidden ? 1 : 0
     Behavior on opacity { NumberAnimation { duration: 350; easing.type: Easing.OutCubic } }
 
     function keepInBounds() {

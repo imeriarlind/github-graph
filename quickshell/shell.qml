@@ -41,6 +41,16 @@ PanelWindow {
     Timer { id: stackCheckSoon; interval: 700; onTriggered: win.checkStacking() }
     Timer { interval: 4000; running: true; repeat: true; onTriggered: win.checkStacking() }
 
+    // Fade out while a fullscreen window is on this monitor's active workspace (many shells hide
+    // the wallpaper then, and the widget would float behind see-through apps). Only the content
+    // fades; the surface stays mapped, so nothing reloads when the app closes.
+    readonly property var hyprMonitor: Hyprland.monitorFor(win.screen) || Hyprland.focusedMonitor
+    readonly property bool fullscreenActive: {
+        var ws = hyprMonitor ? hyprMonitor.activeWorkspace : null
+        if (!ws || !ws.toplevels) return false
+        return ws.toplevels.values.some(t => t.wayland && t.wayland.fullscreen)
+    }
+
     function checkStacking() {
         if (!stackQuery.running && !widget.interacting && !menu.open) stackQuery.running = true
     }
@@ -157,6 +167,7 @@ PanelWindow {
 
     GraphWidget {
         id: widget
+        hidden: win.fullscreenActive
         levels: win.graph.levels || []
         counts: win.graph.counts || []
         startDate: win.graph.start || ""

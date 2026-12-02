@@ -12,8 +12,8 @@ follows your wallpaper's colours, and can also show up on a Quickshell lock scre
 - **Right-click** for colours, refresh, reset and locking the layout in place.
 - **Colours:** GitHub green, *Automatic* (follows your wallpaper live, see below), or any
   colour you like, with presets, a hex field and an eyedropper.
-- Stays below your windows, survives shell restarts (`killall qs`), and keeps itself above
-  shells that draw their wallpaper on the same layer.
+- Stays below your windows, fades out under fullscreen apps, survives shell restarts
+  (`killall qs`), and keeps itself above shells that draw their wallpaper on the same layer.
 - No token needed for public activity. Data refreshes every 3 hours.
 
 ![GitHub green, Automatic and Custom colours](docs/modes.png)
@@ -48,6 +48,7 @@ touch your Hyprland config. Instead it prints the lines to add, which are:
 exec-once = $HOME/.local/share/github-graph/run-widget.sh
 layerrule = match:namespace github-graph, blur on
 layerrule = match:namespace github-graph, ignore_alpha 0.05
+layerrule = match:namespace github-graph, no_anim on
 ```
 
 `run-widget.sh` keeps the widget running for the whole session, so it comes back if a
@@ -118,6 +119,10 @@ Then remove the github-graph lines from your Hyprland config.
   `pgrep -af github-graph/run-widget.sh` shows the launcher.
 - **Empty graph:** run `python3 ~/.local/share/github-graph/github_graph.py` and read the error.
 - **No blur:** add the `layerrule` lines above.
+- **Widget blinks or hides behind the wallpaper:** your shell draws its wallpaper on the
+  `bottom` layer, the same one as the widget. The widget puts itself back on top, but the
+  real fix is to draw the wallpaper on the `background` layer (as hyprpaper and swww do).
+  In end-4's dots that's `WlrLayershell.layer` in `modules/ii/background/Background.qml`.
 - **Automatic looks grey or blue:** no wallpaper colour source was found, so it falls back to
   a default. See *Wallpaper colours*.
 

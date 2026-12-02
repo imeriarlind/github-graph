@@ -103,10 +103,11 @@ echo "${dim}# hyprland.conf${reset}"
 echo "exec-once = $run"
 echo "layerrule = match:namespace github-graph, blur on"
 echo "layerrule = match:namespace github-graph, ignore_alpha 0.05"
+echo "layerrule = match:namespace github-graph, no_anim on"
 echo
 echo "${dim}# or, with a Lua config (hyprland.lua)${reset}"
 echo "hl.on(\"hyprland.start\", function () hl.exec_cmd(\"$run\") end)"
-echo "hl.layer_rule({ match = { namespace = \"github-graph\" }, blur = true, ignore_alpha = 0.05 })"
+echo "hl.layer_rule({ match = { namespace = \"github-graph\" }, blur = true, ignore_alpha = 0.05, no_anim = true })"
 echo
 echo "Right-click the widget for colours, refresh, reset and lock."
 echo "Wallpaper colours and lock-screen setup: see the README."
