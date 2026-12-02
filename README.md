@@ -4,7 +4,11 @@ Your GitHub contribution graph as a desktop widget for **Hyprland**, built with
 [Quickshell](https://quickshell.org). It sits on your wallpaper as a blurred glass panel,
 follows your wallpaper's colours, and can also show up on a Quickshell lock screen.
 
-![The widget on a desktop, with a day's tooltip](docs/hero.png)
+<p align="center">
+  <img src="docs/desktop-forest.jpg" width="49%" alt="The widget in warm gold on a misty forest wallpaper">
+  <img src="docs/desktop-space.jpg" width="49%" alt="The widget in pale blue on a dark solar-system wallpaper">
+</p>
+<p align="center"><sub>The same widget on two wallpapers: in <i>Automatic</i> mode its colours follow the wallpaper.</sub></p>
 
 - **Move and resize** by dragging. The corner scales the squares; the right edge shows more
   or fewer weeks (the oldest drop off on the left). Squares always stay square.
@@ -15,6 +19,8 @@ follows your wallpaper's colours, and can also show up on a Quickshell lock scre
 - Stays below your windows, fades out under fullscreen apps, survives shell restarts
   (`killall qs`), and keeps itself above shells that draw their wallpaper on the same layer.
 - No token needed for public activity. Data refreshes every 3 hours.
+
+![Hovering a square shows its date and count](docs/hero.png)
 
 ![GitHub green, Automatic and Custom colours](docs/modes.png)
 
