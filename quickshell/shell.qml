@@ -100,11 +100,12 @@ PanelWindow {
     readonly property var theme: themeSource.colors
     Theme { id: themeSource }
     readonly property color surface: theme.surface_container || "#1f2020"
-    readonly property color onSurface: theme.on_surface || "#e4e2e3"
-    readonly property color onSurfaceVariant: theme.on_surface_variant || "#c4c7c5"
+    // Note: no "on"-prefixed names here (e.g. onSurface): QML reads those as signal handlers.
+    readonly property color textCol: theme.on_surface || "#e4e2e3"
+    readonly property color subTextCol: theme.on_surface_variant || "#c4c7c5"
     readonly property string primary: theme.primary || "#58a6ff"
-    readonly property color inverseSurface: theme.inverse_surface || "#e4e2e3"
-    readonly property color inverseOnSurface: theme.inverse_on_surface || "#303031"
+    readonly property color tipCol: theme.inverse_surface || "#e4e2e3"
+    readonly property color tipTextCol: theme.inverse_on_surface || "#303031"
 
     function glass(c, alpha) { return Qt.rgba(c.r, c.g, c.b, alpha) }
 
@@ -173,10 +174,10 @@ PanelWindow {
         startDate: win.graph.start || ""
         levelColors: Palette.levelColors(win.colorMode, win.customColor, win.primary)
         tint: win.glass(win.surface, 0.38)
-        textColor: win.onSurface
-        tipColor: win.inverseSurface
-        tipTextColor: win.inverseOnSurface
-        subTextColor: win.onSurfaceVariant
+        textColor: win.textCol
+        tipColor: win.tipCol
+        tipTextColor: win.tipTextCol
+        subTextColor: win.subTextCol
         locked: win.locked
         boundsW: win.width
         boundsH: win.height
@@ -208,8 +209,8 @@ PanelWindow {
         total: win.graph.total !== undefined ? win.graph.total : -1
 
         tint: win.glass(win.surface, 0.55)
-        textColor: win.onSurface
-        subTextColor: win.onSurfaceVariant
+        textColor: win.textCol
+        subTextColor: win.subTextCol
         accent: win.primary
         errorColor: win.theme.error || "#ffb4ab"
 
