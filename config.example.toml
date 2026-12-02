@@ -1,0 +1,13 @@
+# github-graph config: ~/.config/github-graph/config.toml
+
+# GitHub login whose contribution graph to draw
+username = "your-github-username"
+
+# Optional. Without a token the public contributions page is used, which is enough for
+# public activity. With a token (no scopes needed; add read:user to include private
+# contributions you've made visible on your profile) the GraphQL API is used instead.
+# The GITHUB_TOKEN environment variable also works.
+# token_file = "~/.config/github-graph/token"
+
+# Colours, size, position and lock are set from the widget's right-click menu and
+# saved in ~/.config/github-graph/widget.json.

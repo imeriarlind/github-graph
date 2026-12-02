@@ -1,0 +1,10 @@
+[Unit]
+Description=Refresh GitHub contribution graph every 3 hours
+
+[Timer]
+OnBootSec=1min
+OnCalendar=*-*-* 00/3:00:00
+Persistent=true
+
+[Install]
+WantedBy=timers.target
